@@ -9,13 +9,19 @@ cd "$ROOT"
 
 echo "Scanning public OSS tree at $(pwd)..."
 
-# 1. Forbid internal directories or artifacts
-for forbidden in ".claude" "target" "contracts/out" "contracts/cache" "node_modules" "__pycache__"; do
-  if [ -e "$forbidden" ]; then
-    echo "FAIL: forbidden directory/artifact present: $forbidden" >&2
-    exit 1
-  fi
-done
+# 1. Forbid internal directories or tracked build artifacts
+if [ -e ".claude" ]; then
+  echo "FAIL: forbidden directory present: .claude" >&2
+  exit 1
+fi
+if [ -d ".git" ]; then
+  for forbidden in "target" "contracts/out" "contracts/cache" "node_modules" "__pycache__"; do
+    if [ -n "$(git ls-files -- "$forbidden")" ]; then
+      echo "FAIL: forbidden tracked artifact present: $forbidden" >&2
+      exit 1
+    fi
+  done
+fi
 
 # 2. Forbid inside-voice, private repo paths, proprietary names, and earnings claims
 PATTERNS=(

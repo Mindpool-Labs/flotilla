@@ -6,7 +6,13 @@ Flotilla is an open, Apache-2.0, token-free USDC settlement network with three e
 2. **`P1` — Confidential Compute (Private Decentralized Inference):** Hardware-attested decentralized inference on AMD SEV-SNP (ABI v2/v3) + NVIDIA Confidential Computing (DMTF SPDM 1.1) nodes with client-verified **RFC 9180 HPKE** (`X25519` and Post-Quantum Hybrid **`X-Wing`** KEM `0x647A`), per-vendor X.509 v2 CRL revocation, authenticated padding profiles, fail-fast `503` routing (never silently downgrades to `P0`), and single-core Private SDKs (Rust + authenticated `flotilla-proxy`, TypeScript WASM, Python C-ABI).
 3. **Verifiable Bounties (Skill-Based Work):** On-chain-funded, clean-room technical bounties (deterministic RL tasks, benchmark harnesses, agent security repros) verified by isolated host-measured runners and settled on an isolated USDC vault (`FlotillaBountySettlement.sol`) with true deferred holdback vesting anchored to on-chain time.
 
-> **Status:** Testnet / Incubation. No native token, no staking, no slashing. USDC settles on-chain via cumulative Merkle claims protected by a 24-hour guardian veto timelock.
+> **Developer Preview — Breaking Changes Expected**
+>
+> Flotilla is an active Mindpool Labs incubation in **early testnet preview**. Things **will break**: HTTP/WebSocket wire formats, EIP-712 receipt schemas, SDK bindings, and smart contract interfaces may change without backwards-compatibility guarantees or migration paths.
+>
+> - **Do not deploy to mainnet or commit real funds.** Smart contracts, cryptographic envelopes, and verifier harnesses have not yet undergone a formal external security audit.
+> - **Hardware & economics status:** `P1` confidential inference is verified against unit/loopback test PKI fixtures pending live AMD SEV-SNP + NVIDIA H100 CC hardware soak testing; `P0` and Verifiable Bounties are testnet-only.
+> - **No native token, no staking, no slashing.** Settlement is 6-decimal USDC via cumulative Merkle claims protected by a 24-hour guardian veto timelock.
 
 ## Workspace Architecture
 

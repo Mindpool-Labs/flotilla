@@ -1,0 +1,33 @@
+[package]
+name = "flotilla-chain"
+description = "Flotilla EVM settlement client, streaming bundle verifier, and independent guardian watcher."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+alloy.workspace = true
+clap.workspace = true
+flotilla-protocol = { path = "../flotilla-protocol" }
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+flotilla-bounty = { path = "../flotilla-bounty" }
+axum.workspace = true
+flotilla-agent = { path = "../flotilla-agent" }
+flotilla-coordinator = { path = "../flotilla-coordinator" }
+futures-util.workspace = true
+reqwest.workspace = true
+tempfile.workspace = true
+tokio-util.workspace = true

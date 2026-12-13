@@ -1,0 +1,10 @@
+{
+  "name": "@mindpool/flotilla-private",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": { ".": { "types": "./index.ts", "import": "./index.js" } },
+  "files": ["index.ts", "index.js"],
+  "scripts": { "test": "node --test", "prepack": "node build.mjs" },
+  "engines": { "node": ">=22.14" }
+}

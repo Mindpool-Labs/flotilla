@@ -1,0 +1,28 @@
+[package]
+name = "flotilla-protocol"
+description = "Pure protocol logic for Flotilla: EIP-712 receipts, HPKE job sealing, wire messages, scheduler scoring, and accounting."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Exposes `attestation::test_pki`: real, ephemeral test certificates, reports and GPU evidence.
+test-pki = []
+
+[dependencies]
+flotilla-settlement-core = { path = "../flotilla-settlement-core" }
+base64.workspace = true
+chacha20poly1305.workspace = true
+der.workspace = true
+hex.workspace = true
+hpke.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+k256.workspace = true

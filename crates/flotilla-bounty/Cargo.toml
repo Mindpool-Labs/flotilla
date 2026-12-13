@@ -1,0 +1,31 @@
+[package]
+name = "flotilla-bounty"
+description = "Flotilla verifiable bounties: a standalone coordinator with an atomic SQLite ledger, an isolated verifier harness, and an epoch bundler."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+clap.workspace = true
+flotilla-protocol = { path = "../flotilla-protocol" }
+flotilla-settlement-core = { path = "../flotilla-settlement-core" }
+hex.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true

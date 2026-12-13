@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  rust:
+    name: Rust workspace, WASM & FFI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Public-voice boundary check
+        run: ./tools/check-oss-voice.sh .
+      - name: Formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Build contracts for Anvil E2E
+        working-directory: contracts
+        run: forge build
+      - name: Workspace tests
+        run: cargo test --workspace
+      - name: WASM target check
+        run: cargo check --target wasm32-unknown-unknown -p flotilla-wasm
+      - name: FFI native build & Python SDK tests
+        run: |
+          cargo build -p flotilla-ffi
+          python3 -m unittest discover -s sdks/python/tests -v
+
+  contracts:
+    name: Solidity contracts & ABI snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Format & test
+        working-directory: contracts
+        run: |
+          forge fmt --check
+          forge test
+      - name: Verify FlotillaSettlement ABI snapshot
+        working-directory: contracts
+        run: diff -u abi-snapshots/FlotillaSettlement.abi.json <(forge inspect FlotillaSettlement abi)
+
+  typescript-sdk:
+    name: TypeScript Private SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run TS SDK tests
+        working-directory: sdks/typescript
+        run: node --test

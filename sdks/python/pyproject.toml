@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flotilla-private"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+description = "Private OpenAI-compatible inference over Flotilla"

@@ -1,0 +1,35 @@
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+
+[advisories]
+ignore = [
+    # crypto-bigint 0.5.5: timing variability in arithmetic that is intended to be constant-time.
+    # The only path to this version is alloy 1.x -> k256 0.13 -> elliptic-curve 0.13, which
+    # requires crypto-bigint ^0.5. No release in that line has the fix. The path signs only
+    # the transactions that an operator sends from the `flotilla-chain` command line, so a
+    # remote party cannot request signatures or measure their duration. The receipt and session
+    # signatures use k256 0.14 with a fixed crypto-bigint. Remove this entry when alloy moves
+    # to k256 0.14.
+    { id = "RUSTSEC-2026-0387", reason = "no fixed release in the alloy 1.x dependency line; reachable only from local transaction signing" },
+    # paste 1.0.15: the crate has no maintainer. It is a procedural macro that alloy-primitives
+    # uses at compile time only, and no release of alloy-primitives replaces it.
+    { id = "RUSTSEC-2024-0436", reason = "compile-time procedural macro required by alloy-primitives; no replacement upstream" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

@@ -1,0 +1,36 @@
+[package]
+name = "flotilla-coordinator"
+description = "Flotilla coordinator: OpenAI-compatible HTTP/SSE API, provider WebSocket hub, ETA scheduler, and SQLite credits ledger."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum.workspace = true
+clap.workspace = true
+der.workspace = true
+flotilla-protocol = { path = "../flotilla-protocol" }
+futures-util.workspace = true
+hex.workspace = true
+rand.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+flotilla-client = { path = "../flotilla-client" }
+async-trait.workspace = true
+flotilla-agent = { path = "../flotilla-agent", features = ["test-pki"] }
+flotilla-protocol = { path = "../flotilla-protocol", features = ["test-pki"] }
+reqwest.workspace = true
+tempfile.workspace = true
+tokio-tungstenite.workspace = true
+tokio-util.workspace = true

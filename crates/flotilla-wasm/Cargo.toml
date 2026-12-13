@@ -1,0 +1,18 @@
+[package]
+name = "flotilla-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+zeroize.workspace = true
+flotilla-protocol = { path = "../flotilla-protocol" }
+serde_json.workspace = true
+wasm-bindgen = "0.2.129"
+js-sys = "0.3"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+ring = { version = "0.17", features = ["wasm32_unknown_unknown_js"] }

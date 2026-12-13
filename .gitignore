@@ -1,0 +1,11 @@
+/target
+
+# Foundry build output.
+/contracts/out
+/contracts/cache
+/contracts/broadcast
+
+# SDK caches.
+__pycache__/
+*.pyc
+node_modules/

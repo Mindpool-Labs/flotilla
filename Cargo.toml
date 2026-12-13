@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/flotilla-settlement-core",
+    "crates/flotilla-protocol",
+    "crates/flotilla-agent",
+    "crates/flotilla-coordinator",
+    "crates/flotilla-client",
+    "crates/flotilla-wasm",
+    "crates/flotilla-ffi",
+    "crates/flotilla-bounty",
+    "crates/flotilla-chain",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+alloy = { version = "1", default-features = false, features = ["providers", "provider-http", "rpc-types", "signers", "signer-local", "network", "contract", "sol-types", "reqwest-rustls-tls"] }
+async-trait = "0.1"
+axum = { version = "0.7", features = ["ws", "json"] }
+base64 = "0.22"
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+clap = { version = "4", features = ["derive"] }
+der = { version = "0.7", features = ["alloc", "oid"] }
+futures-util = "0.3"
+hex = "0.4"
+hpke = { version = "0.14", default-features = false, features = ["x25519", "mlkem", "chacha", "hkdfsha2", "alloc"] }
+k256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+rand = "0.10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls-native-roots"] }
+ring = "0.17"
+rusqlite = { version = "0.41", features = ["bundled"] }
+rustix = { version = "1", features = ["process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sha3 = "0.10"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync", "io-util"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-native-roots"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["v4", "v7"] }
+zeroize = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

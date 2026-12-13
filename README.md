@@ -12,7 +12,7 @@ Flotilla is an open, Apache-2.0, token-free USDC settlement network with three e
 >
 > - **Do not deploy to mainnet or commit real funds.** Smart contracts, cryptographic envelopes, and verifier harnesses have not yet undergone a formal external security audit.
 > - **Hardware & economics status:** `P1` confidential inference is verified against unit/loopback test PKI fixtures pending live AMD SEV-SNP + NVIDIA H100 CC hardware soak testing; `P0` and Verifiable Bounties are testnet-only.
-> - **No native token, no staking, no slashing.** Settlement is 6-decimal USDC via cumulative Merkle claims protected by a 24-hour guardian veto timelock.
+> - **No native token, no staking, no slashing.** Settlement is 6-decimal USDC on **Base** (Base Sepolia `84532` testnet preview; Base `8453` target mainnet) via cumulative Merkle claims protected by a 24-hour guardian veto timelock.
 
 ## Workspace Architecture
 

@@ -41,6 +41,7 @@ Flotilla separates **workload execution** from **verifiable USDC settlement** so
 
 ## 3. Shared Settlement & Independent Guardian Watcher (`flotilla-chain`)
 
+- **Primary settlement rail:** **Base** (OP Stack Ethereum L2 — Base Sepolia `chain_id = 84532` for testnet preview, native Circle USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`; Base Mainnet `8453` target, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`). Contracts are chain-agnostic EVM Solidity `0.8.20` and portable to secondary EVM rails if demand warrants.
 - Both `FlotillaSettlement.sol` and `FlotillaBountySettlement.sol` inherit `FlotillaVaultBase.sol` while holding separate USDC reserves, `dailyCap` limits, coordinator slots, and guardian controls.
 - `flotilla-chain` supports `--lane inference` and `--lane bounty` and checks the target contract's EIP-712 `DOMAIN_SEPARATOR()` before every operation so inference and bounty commands cannot cross lanes.
 - Claims (`claim(index, account, cumulativeAmount, proof)`) are permissionless and always transfer USDC directly to `account`, allowing coordinators or sponsors to sponsor transaction gas on behalf of providers and contributors.

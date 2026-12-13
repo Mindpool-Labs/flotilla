@@ -4,7 +4,7 @@ The Verifiable Bounties lane (`crates/flotilla-bounty`, `FlotillaBountySettlemen
 
 ## Lifecycle
 
-1. **On-chain campaign funding:** A sponsor calls `FlotillaBountySettlement.fundCampaign(campaignIdHash, amount)` with USDC. The contract derives `campaignHash = keccak256(abi.encode(msg.sender, campaignIdHash))` on-chain and pins `campaignSponsor[campaignHash] = msg.sender`.
+1. **On-chain campaign funding (Base Sepolia `84532` / Base `8453`):** A sponsor calls `FlotillaBountySettlement.fundCampaign(campaignIdHash, amount)` with native Circle USDC. The contract derives `campaignHash = keccak256(abi.encode(msg.sender, campaignIdHash))` on-chain and pins `campaignSponsor[campaignHash] = msg.sender`.
 2. **Campaign & deposit registration:** The campaign is registered on `flotilla-bounty` (`POST /v1/campaigns`), and finalized on-chain deposit logs are recorded (`POST /v1/campaigns/{campaign_hash}/deposits`) with `UNIQUE(tx_hash, log_index)` replay protection.
 3. **Sponsor-signed task publication (`POST /v1/tasks`):** Each task carries an OSI-approved or synthetic clean-room license, a pinned `verifier_hash`, an upfront `bounty_micro_usd` award, and a sponsor-signed EIP-712 `TaskAuthorization`. Publishing atomically reserves `bounty_micro_usd` from the campaign's funded balance.
 4. **Skill-gated claim (`POST /v1/tasks/{task_hash}/claim`):** Contributors register an EVM address and optional signed `SkillCredential` (e.g., from a practical benchmark exam), acquiring an exclusive generation-tracked lease with TTL and concurrency bounds.
